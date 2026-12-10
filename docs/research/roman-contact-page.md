@@ -1,6 +1,6 @@
 # Roman contact page: spektrumbau.sk/roman
 
-*Archived 10 Dec 2026. Sources: mockups in [`files/mockups/`](../../../files/mockups/), QR research [vcard-vs-url-qr.md](../../../files/vcard-vs-url-qr.md).*
+*Archived 10 Dec 2026. Sources: mockups in [`files/mockups/`](../../mockups/), QR research [vcard-vs-url-qr.md](../../research-exports/vcard-vs-url-qr.md).*
 
 ## Concept
 
@@ -16,19 +16,19 @@ A short personal contact page for Roman Ondruška, opened from the QR code on hi
 
 ## Files
 
-- [roman-contact-mockup.png](../../../files/mockups/roman-contact-mockup.png): presentation mockup
-- [roman-contact-screen.png](../../../files/mockups/roman-contact-screen.png): mobile screen
-- [roman.html](../../../files/mockups/roman.html): HTML source of the page mockup
-- [roman.vcf](../../../files/mockups/roman.vcf): vCard 3.0 (name, company, title, phone, email, work address, 2 URLs), CRLF line endings
-- [qr-roman.png](../../../files/mockups/qr-roman.png): QR for the card; decodes to `https://spektrumbau.sk/roman` (checked with zbarimg)
-- [logo-spektrum-bau.png](../../../files/mockups/logo-spektrum-bau.png): logo used in the mockup
-- [vcard-vs-url-qr-density-25mm.png](../../../files/vcard-vs-url-qr-density-25mm.png): side-by-side density comparison at 25 mm
+- [roman-contact-mockup.png](../../mockups/roman-contact-mockup.png): presentation mockup
+- [roman-contact-screen.png](../../mockups/roman-contact-screen.png): mobile screen
+- [roman.html](../../mockups/roman.html): HTML source of the page mockup
+- [roman.vcf](../../mockups/roman.vcf): vCard 3.0 (name, company, title, phone, email, work address, 2 URLs), CRLF line endings
+- [qr-roman.png](../../mockups/qr-roman.png): QR for the card; decodes to `https://spektrumbau.sk/roman` (checked with zbarimg)
+- [logo-spektrum-bau.png](../../mockups/logo-spektrum-bau.png): logo used in the mockup
+- [vcard-vs-url-qr-density-25mm.png](../../research-exports/vcard-vs-url-qr-density-25mm.png): side-by-side density comparison at 25 mm
 
 ## vCard QR vs URL QR
 
 **Verdict: print a URL QR that opens spektrumbau.sk/roman, with a big "Uložiť kontakt" button at the top of the page. Label the code "Naskenujte a uložte si kontakt".**
 
-Why (from [vcard-vs-url-qr.md](../../../files/vcard-vs-url-qr.md)):
+Why (from [vcard-vs-url-qr.md](../../research-exports/vcard-vs-url-qr.md)):
 
 1. **Density at card size.** Roman's full vCard (324 bytes) makes a **version 13** code, 69 × 69 modules = **0.32 mm per module** at 25 mm (incl. quiet zone), below the usual print floor of about 0.4 mm. The URL `https://spektrumbau.sk/roman` (28 bytes) makes a **version 3** code, 29 × 29 = **0.68 mm per module** at 25 mm. (GS1 minimum module size 0.396 mm, target 0.495 mm, written for retail scanners; a guide only.)
 2. **Android handling varies, and Android dominates in Slovakia** (74.5 % of Slovak mobile traffic, StatCounter via The Uptime Report, Oct 2026). Some Android scanners show raw `BEGIN:VCARD` text.

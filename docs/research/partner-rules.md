@@ -14,7 +14,7 @@ Guidance given (general, not legal advice):
 - **Message for Roman to send each supplier:** "Môžeme vás uviesť na našom webe ako partnera aj s logom?" Any written yes (email or WhatsApp) is enough to add the logo. Big chains (SIKO, DEK, Bausad) often have official partner/trade programmes with logo rules.
 - Roman asked for a "sekcia spolupráce s firmami" on 9 Dec 2026; this is that section.
 
-Also recorded in [best-practices.md](../../../files/best-practices.md): supplier logos only with consent; before consent, show material and brand *names* in text inside case studies.
+Also recorded in [best-practices.md](../../research-exports/best-practices.md): supplier logos only with consent; before consent, show material and brand *names* in text inside case studies.
 
 ## Working rules (consistent with the above; confirm details with Roman)
 

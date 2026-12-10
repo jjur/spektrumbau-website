@@ -1,0 +1,228 @@
+---
+/**
+ * RakingLightMaterial.astro — OGL material card with pointer-driven "raking light".
+ * Progressive enhancement: the <img> is the content + LCP-safe fallback. The canvas is layered
+ * on top only when WebGL is allowed (not reduced-motion, not low-end) and the card is near the viewport.
+ *
+ * Props:
+ *  src        colour photo (AVIF/WebP via <picture> if you have them)
+ *  normal     optional tangent-space normal map (RGB)
+ *  heightMap  optional greyscale height map (better than luminance: luminance has albedo "baked in")
+ *             if neither is given, the shader derives a height from the colour photo's luminance.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  normal?: string;
+  heightMap?: string;
+  relief?: number;   // 0..3, how strongly the surface reacts to light
+  priority?: boolean;
+}
+const { src, alt, width, height, normal, heightMap, relief = 1.2, priority = false } = Astro.props;
+---
+<figure
+  class="raking"
+  data-raking
+  data-src={src}
+  data-normal={normal}
+  data-height={heightMap}
+  data-relief={relief}
+  style={`aspect-ratio:${width}/${height}`}
+>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+  <canvas class="raking__gl" aria-hidden="true"></canvas>
+</figure>
+
+<style>
+  .raking { position: relative; margin: 0; overflow: hidden; background: #242528; }
+  .raking img, .raking__gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .raking__gl { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  .raking.is-gl .raking__gl { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .raking__gl { display: none; } }
+</style>
+
+<script>
+  import { Renderer, Program, Mesh, Triangle, Texture, Vec2 } from 'ogl';
+  import { allowWebGL, onReducedMotionChange } from './motion-guard.js';
+
+  const vertex = /* glsl */ `
+    attribute vec2 position;
+    attribute vec2 uv;
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = vec4(position, 0.0, 1.0); }
+  `;
+
+  // GLSL ES 1.00 — accepted by WebGL1 and WebGL2 contexts.
+  const fragment = /* glsl */ `
+    precision highp float;
+    uniform sampler2D tColor;
+    uniform sampler2D tData;     // normal map OR height map OR the colour itself
+    uniform int uMode;           // 0 = normal map, 1 = height map, 2 = luminance-as-height
+    uniform vec2 uLight;         // light position in uv space (pointer)
+    uniform vec2 uTexel;         // 1 / texture size
+    uniform vec2 uScale;         // cover-crop scale
+    uniform vec2 uOffset;        // cover-crop offset
+    uniform float uRelief;
+    uniform float uHover;        // 0..1 smoothed
+    varying vec2 vUv;
+
+    float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+    float heightAt(vec2 uv) {
+      vec3 d = texture2D(tData, uv).rgb;
+      return uMode == 1 ? d.r : luma(d);
+    }
+
+    vec3 normalAt(vec2 uv) {
+      // OGL uploads images flipped (flipY = true), so image-space normal maps (green = up) need n.y negated
+      if (uMode == 0) { vec3 n = texture2D(tData, uv).rgb * 2.0 - 1.0; n.y = -n.y; return normalize(n); }
+      // central differences on the height field
+      float hl = heightAt(uv - vec2(uTexel.x, 0.0));
+      float hr = heightAt(uv + vec2(uTexel.x, 0.0));
+      float hd = heightAt(uv - vec2(0.0, uTexel.y));
+      float hu = heightAt(uv + vec2(0.0, uTexel.y));
+      return normalize(vec3(-(hr - hl), (hu - hd), 1.0 / (uRelief * 12.0)));
+    }
+
+    void main() {
+      vec2 uv = vUv * uScale + uOffset;
+
+      // subtle displacement on hover towards the pointer (keep tiny: large values look "liquid")
+      vec2 toLight = uLight - vUv;
+      float h0 = heightAt(uv);
+      uv += toLight * (h0 - 0.5) * 0.012 * uHover;
+
+      vec3 base = texture2D(tColor, uv).rgb;
+      vec3 n = normalAt(uv);
+
+      // raking light: low elevation (z small) so grazing light exaggerates relief
+      vec3 L = normalize(vec3((uLight - vUv) * vec2(1.6, 1.0), 0.22));
+      float diff = max(dot(n, L), 0.0);
+      vec3 V = vec3(0.0, 0.0, 1.0);
+      vec3 H = normalize(L + V);
+      float spec = pow(max(dot(n, H), 0.0), 48.0) * 0.18;
+
+      // rest state = the untouched photo; lighting fades in with hover
+      float shade = mix(1.0, 0.55 + 0.75 * diff, uHover);
+      vec3 col = base * shade + spec * uHover;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function coverCrop(imgW: number, imgH: number, boxW: number, boxH: number) {
+    const ia = imgW / imgH, ba = boxW / boxH;
+    if (ia > ba) { const s = ba / ia; return { scale: [s, 1], offset: [(1 - s) / 2, 0] }; }
+    const s = ia / ba; return { scale: [1, s], offset: [0, (1 - s) / 2] };
+  }
+
+  function loadTexture(gl: any, src: string) {
+    const t = new Texture(gl, { generateMipmaps: false });
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    // onload rather than img.decode(): decode() hung in our headless-Chrome checks for some files
+    const loaded = new Promise<HTMLImageElement>((res, rej) => {
+      if (img.complete && img.naturalWidth) res(img);
+      else { img.onload = () => res(img); img.onerror = rej; }
+    }).then((im) => { t.image = im; return im; });
+    return { texture: t, loaded };
+  }
+
+  function initCard(card: HTMLElement) {
+    const canvas = card.querySelector('canvas')!;
+    const renderer = new Renderer({ canvas, dpr: Math.min(devicePixelRatio || 1, 1.75), alpha: true });
+    const gl = renderer.gl;
+    const geometry = new Triangle(gl);
+
+    const color = loadTexture(gl, card.dataset.src!);
+    const dataSrc = card.dataset.normal || card.dataset.height || card.dataset.src!;
+    const data = dataSrc === card.dataset.src ? color : loadTexture(gl, dataSrc);
+    const mode = card.dataset.normal ? 0 : card.dataset.height ? 1 : 2;
+
+    const program = new Program(gl, {
+      vertex, fragment,
+      uniforms: {
+        tColor: { value: color.texture },
+        tData: { value: data.texture },
+        uMode: { value: mode },
+        uLight: { value: new Vec2(0.3, 0.8) },
+        uTexel: { value: new Vec2(1 / 1024, 1 / 1024) },
+        uScale: { value: new Vec2(1, 1) },
+        uOffset: { value: new Vec2(0, 0) },
+        uRelief: { value: parseFloat(card.dataset.relief || '1.2') },
+        uHover: { value: 0 },
+      },
+    });
+    const mesh = new Mesh(gl, { geometry, program });
+
+    let raf = 0, running = false, hoverTarget = 0;
+    const target = new Vec2(0.3, 0.8), light = program.uniforms.uLight.value as Vec2;
+
+    function resize() { renderer.setSize(card.clientWidth, card.clientHeight); }
+    new ResizeObserver(resize).observe(card);
+    resize();
+
+    function frame() {
+      if (!running) return;
+      light.x += (target.x - light.x) * 0.08;
+      light.y += (target.y - light.y) * 0.08;
+      const u = program.uniforms.uHover;
+      u.value += (hoverTarget - u.value) * 0.08;
+      renderer.render({ scene: mesh });
+      const settled = Math.abs(target.x - light.x) < 0.001 && Math.abs(target.y - light.y) < 0.001
+        && Math.abs(hoverTarget - u.value) < 0.002;
+      raf = settled ? 0 : requestAnimationFrame(frame); // render on demand, idle when settled
+    }
+    function kick() { if (running && !raf) raf = requestAnimationFrame(frame); }
+    function start() { running = true; kick(); }
+    function stop() { running = false; cancelAnimationFrame(raf); raf = 0; }
+
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+      kick();
+    });
+    card.addEventListener('pointerenter', () => { hoverTarget = 1; kick(); });
+    card.addEventListener('pointerleave', () => { hoverTarget = 0; kick(); });
+
+    // pause offscreen / hidden tab
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '200px' }).observe(card);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    Promise.all([color.loaded, data.loaded]).then(([img]) => {
+      const { scale, offset } = coverCrop(img.naturalWidth, img.naturalHeight, card.clientWidth, card.clientHeight);
+      program.uniforms.uScale.value.set(scale[0], scale[1]);
+      program.uniforms.uOffset.value.set(offset[0], offset[1]);
+      program.uniforms.uTexel.value.set(1 / img.naturalWidth, 1 / img.naturalHeight);
+      card.classList.add('is-gl');
+      kick();
+    });
+  }
+
+  function boot() {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-raking]'));
+    if (!cards.length || !allowWebGL()) return; // static <img> stays
+    const inited = new WeakSet<HTMLElement>();
+    // lazy-init: create the GL context only when a card approaches the viewport
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const el = e.target as HTMLElement;
+        if (e.isIntersecting && !inited.has(el)) { inited.add(el); initCard(el); }
+      }
+    }, { rootMargin: '300px' });
+    cards.forEach((c) => io.observe(c));
+    onReducedMotionChange((reduce) => { if (reduce) cards.forEach((c) => c.classList.remove('is-gl')); });
+  }
+
+  boot();
+</script>

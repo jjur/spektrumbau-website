@@ -1,0 +1,56 @@
+/* Static grain overlay for dark/anthracite sections (SPEKTRUM BAU).
+   Put it on a positioned container; content gets its own stacking so text stays crisp. */
+:root {
+  --sb-anthracite: #242528;
+  --sb-gold: #f4c34d;
+  --sb-cream: #f6f1e7;
+  /* Greyscale feTurbulence (fractalNoise 0.8, 3 octaves, stitchTiles). Source: noise-data-uri.svg */
+  --sb-noise: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+
+.grain {
+  position: relative;
+  isolation: isolate; /* keep blend modes inside this element */
+  background: var(--sb-anthracite);
+  color: var(--sb-cream);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;            /* above the background, below the content */
+  pointer-events: none;
+  background-image: var(--sb-noise);
+  background-size: 200px 200px;
+  opacity: 0.07;          /* 0.04–0.10 on dark; halve it on cream */
+  mix-blend-mode: soft-light;
+}
+
+.grain > * { position: relative; }
+
+/* Optional: tileable PNG alternative (assets/grain-128.png, ~17 KB, one decode) */
+.grain--png::after { background-image: url("assets/grain-128.png"); background-size: 128px 128px; }
+
+/* Optional animated film grain: an oversized layer moved in steps (CSS-Tricks technique).
+   Costs a composited layer; only enable on one section, never full-page on mobile. */
+@media (prefers-reduced-motion: no-preference) {
+  .grain--animated { overflow: hidden; }
+  .grain--animated::after {
+    inset: -50%;
+    animation: sb-grain 1.2s steps(6) infinite;
+    will-change: transform;
+  }
+}
+@keyframes sb-grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* Reduced motion: never animate grain; keep the static texture. */
+@media (prefers-reduced-motion: reduce) {
+  .grain--animated::after { animation: none; }
+}

@@ -1,0 +1,63 @@
+/* CSS texture patterns: gradients, conic/repeating, blend modes, mask-image.
+   Brand: anthracite #242528, gold #F4C34D, cream. Gold only on dark or as lines/icons. */
+
+/* 1. Tile-joint grid (large-format porcelain / mosaic grout lines) */
+.pattern-joints {
+  --joint: rgba(36, 37, 40, 0.18);
+  --tile: 120px;
+  background-color: #e9e3d6;
+  background-image:
+    repeating-linear-gradient(0deg,  var(--joint) 0 1px, transparent 1px var(--tile)),
+    repeating-linear-gradient(90deg, var(--joint) 0 1px, transparent 1px var(--tile));
+}
+
+/* 2. Deck / parquet board lines: stretched horizontal stripes */
+.pattern-boards {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 140px),
+    linear-gradient(180deg, #3a2c20, #2b2118);
+}
+
+/* 3. Brushed metal: many hair-thin vertical lines at varied opacities */
+.pattern-brushed {
+  background-color: #2e2f33;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.06) 1px 2px,
+      rgba(255,255,255,.02) 2px 3px, transparent 3px 5px);
+}
+
+/* 4. Conic "pool caustics"-ish shimmer: soft light wedges, used very subtly */
+.pattern-caustic {
+  background:
+    conic-gradient(from 210deg at 30% 20%,
+      transparent 0 20deg, rgba(244,195,77,.06) 30deg, transparent 45deg 120deg,
+      rgba(255,255,255,.05) 135deg, transparent 150deg),
+    #242528;
+}
+
+/* 5. Gold hairline divider (gold on anthracite = good contrast; never gold text on cream) */
+.rule-gold {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #f4c34d 20%, #f4c34d 80%, transparent);
+}
+
+/* 6. Blend modes: tint a grayscale material photo towards the brand palette */
+.tint-anthracite { position: relative; isolation: isolate; }
+.tint-anthracite img { display: block; width: 100%; filter: grayscale(1) contrast(1.05); }
+.tint-anthracite::after {
+  content: ""; position: absolute; inset: 0;
+  background: #242528; mix-blend-mode: color; opacity: .55;
+  pointer-events: none;
+}
+
+/* 7. mask-image: fade a texture/photo out at the edges, or reveal grain only in a band */
+.fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.grain-band {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}

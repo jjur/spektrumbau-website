@@ -1,6 +1,6 @@
 # Photorealism prompts: making AI images look like real photographs
 
-*Archived 10 Dec 2026. Condensed from [files/photoreal-prompts.md](../../../files/photoreal-prompts.md) (full templates T1–T10, tool notes and sources).*
+*Archived 10 Dec 2026. Condensed from [files/photoreal-prompts.md](../../research-exports/photoreal-prompts.md) (full templates T1–T10, tool notes and sources).*
 
 ## Core techniques
 
@@ -59,7 +59,7 @@ close-up photograph of a honed natural travertine slab, warm beige and light wal
 
 Optional negative (ChatGPT): "No gloss, no plastic sheen, no repeating pore pattern, no text or watermark."
 
-**Material accuracy:** the myMEO "Travertine" panels are **PVC + limestone powder, not real stone** ([materials-research.md](./materials-research.md)). T1–T2 are for real natural travertine. Attach a real close-up from [`files/macro-refs/`](../../../files/macro-refs/) as a reference image where possible.
+**Material accuracy:** the myMEO "Travertine" panels are **PVC + limestone powder, not real stone** ([materials-research.md](materials-research.md)). T1–T2 are for real natural travertine. Attach a real close-up from [`files/macro-refs/`](../../references/macro-refs/) as a reference image where possible.
 
 ## Checking outputs for the "AI sheen" (100 % zoom)
 

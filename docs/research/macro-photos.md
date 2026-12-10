@@ -1,10 +1,10 @@
 # Macro photos of materials: reference set
 
-*Archived 10 Dec 2026. Source folder: [`files/macro-refs/`](../../../files/macro-refs/) with the full per-file list [`sources.csv`](../../../files/macro-refs/sources.csv) (file, material, pixels, page URL, author, licence, note) and the overview [`contact-sheet.jpg`](../../../files/macro-refs/contact-sheet.jpg).*
+*Archived 10 Dec 2026. Source folder: [`files/macro-refs/`](../../references/macro-refs/) with the full per-file list [`sources.csv`](../../references/macro-refs/sources.csv) (file, material, pixels, page URL, author, licence, note) ; the overview `contact-sheet.jpg` is not archived because it also shows four manufacturer-copyright images (see [EXCLUDED.md](../../references/macro-refs/EXCLUDED.md)).*
 
 ## Coverage
 
-- **42 photos** covering **16 of the 19 macro-photo categories**. The "19" here is the macro-photo category count; the materials research covers about 26 topics (see [materials-research.md](./materials-research.md)).
+- **42 photos** covering **16 of the 19 macro-photo categories**. The "19" here is the macro-photo category count; the materials research covers about 26 topics (see [materials-research.md](materials-research.md)).
 - **Gaps (3 categories), no usable free macro found:**
   - **05** Large-format porcelain tile with edge detail
   - **14** Reinforced PVC pool liner (membrane) texture (only wide vinyl-pool shots / manufacturer pages)
@@ -15,7 +15,7 @@
 
 | Licence | Count | Files | Use on the website |
 |---|---|---|---|
-| Manufacturer (c), reference only | 4 | 01_1, 06_1, 07_1, 07_2 | **Do not publish.** Internal reference only (unless the maker agrees, see [partner-rules.md](./partner-rules.md)). |
+| Manufacturer (c), reference only | 4 | 01_1, 06_1, 07_1, 07_2 | **Do not publish.** Internal reference only (unless the maker agrees, see [partner-rules.md](partner-rules.md)). |
 | Client-owned product photo (crop) | 1 | 01_2 | Usable by the client. |
 | Kaboompics Standard License | 20 | 02_1, 02_2, 03_1, 03_2, 03_4, 04_3, 06_2, 08_1, 08_2, 09_1, 09_2, 09_3, 10_1, 10_2, 10_3, 12_1, 12_3, 13_2, 18_1, 18_2 | Free commercial use incl. websites, no attribution required. |
 | Pexels License | 10 | 02_3, 03_3, 04_1, 04_2, 08_3, 11_1, 12_2, 13_1, 15_3, 19_1 | Free commercial use, no attribution required. |
@@ -52,5 +52,5 @@ Resolution: many stock macros are very large (up to 8343 × 5917), so they can b
 
 ## Use in the site
 
-- Real macro photos come first among texture techniques: nothing procedural matches a real travertine pore or oak grain ([textures.md](../../../docs/references/textures.md), top 5 #1).
-- They can feed the long-press macro-swap card in the materials grid ([website-spec-draft.md](./website-spec-draft.md)) and serve as reference images for AI-generated visuals ([photorealism-prompts.md](./photorealism-prompts.md)).
+- Real macro photos come first among texture techniques: nothing procedural matches a real travertine pore or oak grain ([textures.md](../../references/textures/textures.md), top 5 #1).
+- They can feed the long-press macro-swap card in the materials grid ([website-spec-draft.md](../../specs/website-spec.md)) and serve as reference images for AI-generated visuals ([photorealism-prompts.md](photorealism-prompts.md)).

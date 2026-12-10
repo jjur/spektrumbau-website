@@ -1,6 +1,6 @@
 # Best practices: premium portfolio and preview website
 
-*Archived 10 Dec 2026. Condensed from [files/best-practices.md](../../../files/best-practices.md), which has the full notes, the Astro hero snippet and all 25 sources.*
+*Archived 10 Dec 2026. Condensed from [files/best-practices.md](../../research-exports/best-practices.md), which has the full notes, the Astro hero snippet and all 25 sources.*
 
 ## Top 5 highest-impact actions
 

@@ -1,0 +1,22 @@
+/* Reduced-motion guard (CSS side). Pattern from web.dev "prefers-reduced-motion".
+   Opt-in motion: animations are declared only inside (prefers-reduced-motion: no-preference). */
+
+@media (prefers-reduced-motion: no-preference) {
+  .grain--animated::after { animation: sb-grain 1.2s steps(6) infinite; }
+  .parallax { will-change: transform; }
+}
+
+/* Belt and braces: kill any decorative animation/transition when the user asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* keep the static texture, drop the moving one */
+  .grain--animated::after { animation: none !important; }
+  /* WebGL canvases are hidden; the <img> underneath is the content */
+  .raking__gl { display: none !important; }
+  video[data-decorative] { display: none; }
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Embossed "plaster / microcement" background from feTurbulence + diffuse lighting,
+     plus specular glints. Technique: Codrops "SVG Filter Effects: Creating Texture with feTurbulence"
+     (Sara Soueidan, 2019) and MDN <feSpecularLighting>. Decorative only: never present it as a real material. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <filter id="plaster" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <!-- 1. soft, multi-octave noise = the "terrain" -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="5" seed="4" stitchTiles="stitch" result="noise"/>
+      <!-- 2. matte shading: alpha of the noise used as a bump map, low sun-like light -->
+      <feDiffuseLighting in="noise" lighting-color="#f6f1e7" surfaceScale="3" diffuseConstant="1.1" result="diffuse">
+        <feDistantLight azimuth="235" elevation="35"/>
+      </feDiffuseLighting>
+      <!-- 3. tint the lit terrain towards a warm plaster tone -->
+      <feColorMatrix in="diffuse" type="matrix" result="tinted"
+        values="0.96 0 0 0 0
+                0    0.92 0 0 0
+                0    0 0.84 0 0
+                0    0 0 0 1"/>
+      <!-- 4. subtle specular highlights -->
+      <feSpecularLighting in="noise" lighting-color="#ffffff" surfaceScale="2" specularConstant="0.25" specularExponent="18" result="spec">
+        <feDistantLight azimuth="235" elevation="35"/>
+      </feSpecularLighting>
+      <feComposite in="tinted" in2="spec" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+    </filter>
+
+    <!-- Brushed-metal-ish: strongly anisotropic noise (very different x/y frequencies) -->
+    <filter id="brushed" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.004" numOctaves="2" seed="2" result="streaks"/>
+      <feDiffuseLighting in="streaks" lighting-color="#d9d6cf" surfaceScale="1.2" result="lit">
+        <feDistantLight azimuth="90" elevation="55"/>
+      </feDiffuseLighting>
+      <feColorMatrix in="lit" type="saturate" values="0"/>
+    </filter>
+
+    <!-- Distortion: turbulence used as a displacement map (wavy edges, "hand-applied" feel) -->
+    <filter id="distort" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.03" numOctaves="2" result="d"/>
+      <feDisplacementMap in="SourceGraphic" in2="d" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="400" height="500" filter="url(#plaster)"/>
+  <rect x="400" y="0" width="400" height="500" filter="url(#brushed)"/>
+</svg>

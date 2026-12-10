@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Ondruška · SPEKTRUM BAU s. r. o.</title>
+<style>
+  :root{
+    --anthracite:#242528; --anthracite-2:#2c2d31; --gold:#F4C34D; --cream:#F5F0E6;
+    --muted:#b9b3a6; --line:rgba(244,195,77,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    width:390px;height:844px;overflow:hidden;position:relative;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--anthracite);color:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  .blueprint{position:absolute;inset:0;width:390px;height:844px;z-index:0;pointer-events:none}
+  .page{position:relative;z-index:1;height:844px;padding:58px 26px 16px;display:flex;flex-direction:column;align-items:center}
+
+  .statusbar{position:absolute;z-index:3;top:0;left:0;width:390px;height:54px;pointer-events:none}
+  .statusbar .time{position:absolute;left:32px;top:17px;font-size:16px;font-weight:650;color:var(--cream);letter-spacing:.01em}
+  .statusbar .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000}
+  .statusbar .sys{position:absolute;right:26px;top:19px;display:flex;gap:6px;align-items:center}
+  .logo{height:76px;width:auto;display:block;margin:0 0 12px}
+
+  .portrait{
+    position:relative;width:100%;height:262px;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(120% 80% at 50% 0%, #33353a 0%, #2a2b2f 55%, #242528 100%);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .portrait::before{ /* corner ticks, blueprint style */
+    content:"";position:absolute;inset:10px;pointer-events:none;
+    background:
+      linear-gradient(var(--gold),var(--gold)) left top/14px 1px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) left top/1px 14px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) right top/14px 1px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) right top/1px 14px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) left bottom/14px 1px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) left bottom/1px 14px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) right bottom/14px 1px no-repeat,
+      linear-gradient(var(--gold),var(--gold)) right bottom/1px 14px no-repeat;
+    opacity:.55;
+  }
+  .portrait .silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:210px;width:auto;display:block}
+  .portrait .tag{
+    position:absolute;left:18px;top:16px;
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(36,37,40,.78);
+    white-space:nowrap;
+  }
+
+  h1{margin:14px 0 4px;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:.01em;color:var(--cream)}
+  .role{margin:0;font-size:14.5px;color:var(--muted);letter-spacing:.02em}
+  .role b{font-weight:600;color:var(--gold)}
+
+  .save{
+    margin-top:16px;width:100%;height:54px;border-radius:14px;border:0;
+    background:var(--gold);color:var(--anthracite);
+    font:inherit;font-size:17px;font-weight:700;letter-spacing:.01em;
+    display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+    box-shadow:0 8px 22px rgba(0,0,0,.35), inset 0 -1px 0 rgba(0,0,0,.12);
+  }
+
+  .rows{margin-top:14px;width:100%;border-top:1px solid rgba(245,240,230,.12)}
+  .row{
+    display:flex;align-items:center;gap:14px;height:54px;padding:0 4px;
+    border-bottom:1px solid rgba(245,240,230,.12);text-decoration:none;color:var(--cream);
+  }
+  .row .ico{
+    width:38px;height:38px;border-radius:11px;flex:0 0 38px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:rgba(244,195,77,.07);
+  }
+  .row .ico svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .row .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .row .lbl{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .row .val{font-size:16px;font-weight:550;color:var(--cream);white-space:nowrap}
+  .row .chev{margin-left:auto;color:var(--muted);font-size:20px;line-height:1;opacity:.7}
+
+  .qrblock{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:12px}
+  .qrblock img{width:84px;height:84px;display:block;border-radius:8px;background:#fff;padding:3px}
+  .qrblock .cap{font-size:12.5px;line-height:1.45;color:var(--muted);white-space:nowrap}
+  .qrblock .cap strong{display:block;color:var(--cream);font-weight:600;font-size:13.5px;letter-spacing:.01em}
+</style>
+</head>
+<body>
+  <!-- Faint blueprint background: thin grid + architectural floor-plan lines -->
+  <svg class="blueprint" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+        <path d="M26 0H0V26" fill="none" stroke="#F5F0E6" stroke-opacity=".045" stroke-width=".6"/>
+      </pattern>
+      <pattern id="gridBig" width="130" height="130" patternUnits="userSpaceOnUse">
+        <path d="M130 0H0V130" fill="none" stroke="#F5F0E6" stroke-opacity=".05" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="390" height="844" fill="url(#grid)"/>
+    <rect width="390" height="844" fill="url(#gridBig)"/>
+    <g fill="none" stroke="#F4C34D" stroke-opacity=".11" stroke-width="1">
+      <!-- floor plan, top-right -->
+      <path d="M232 22h150v118H232z" stroke-width="2.2"/>
+      <path d="M236 26h142v110H236z" stroke-opacity=".06"/>
+      <path d="M318 22v62M318 84h64M232 96h52"/>
+      <!-- door swings -->
+      <path d="M318 84a30 30 0 0 1 -30 -30" stroke-dasharray="2 3"/>
+      <path d="M284 96a26 26 0 0 1 26 26" stroke-dasharray="2 3"/>
+      <!-- window openings -->
+      <path d="M262 22v-5h34v5M262 140v5h34v-5" stroke-opacity=".08"/>
+      <!-- dimension line -->
+      <path d="M232 10h150M232 6v8M382 6v8" stroke-opacity=".09"/>
+      <!-- floor plan, bottom-left -->
+      <path d="M-20 690h150v170H-20z" stroke-width="2.2"/>
+      <path d="M-16 694h142v162H-16z" stroke-opacity=".06"/>
+      <path d="M62 690v78M-20 768h82M62 812h68"/>
+      <path d="M62 768a28 28 0 0 0 28 -28" stroke-dasharray="2 3"/>
+      <circle cx="96" cy="846" r="14" stroke-opacity=".07"/>
+      <path d="M-30 676h160M-30 672v8M130 672v8" stroke-opacity=".09"/>
+      <!-- small compass / north marker -->
+      <circle cx="352" cy="790" r="16" stroke-opacity=".09"/>
+      <path d="M352 776v28M346 784l6-8 6 8" stroke-opacity=".09"/>
+    </g>
+  </svg>
+
+  <!-- iOS-style status bar -->
+  <div class="statusbar" aria-hidden="true">
+    <span class="time">11:08</span>
+    <span class="island"></span>
+    <span class="sys">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8" fill="#F5F0E6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="#F5F0E6"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="#F5F0E6"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="#F5F0E6"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.2 5.6 8.6a3.4 3.4 0 0 1 4.8 0zM8 6.2a6.2 6.2 0 0 0-4.4 1.8L2.2 6.5a8.2 8.2 0 0 1 11.6 0L12.4 8A6.2 6.2 0 0 0 8 6.2zM8 1.6A10.8 10.8 0 0 0 .6 4.7L0 4a11.6 11.6 0 0 1 16 0l-.6.7A10.8 10.8 0 0 0 8 1.6z" fill="#F5F0E6"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#F5F0E6" stroke-opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#F5F0E6"/><path d="M24 4v4a2.2 2.2 0 0 0 0-4z" fill="#F5F0E6" fill-opacity=".5"/></svg>
+    </span>
+  </div>
+  <main class="page">
+    <img class="logo" src="logo-spektrum-bau.png" alt="SPEKTRUM BAU s. r. o.">
+
+    <div class="portrait" role="img" aria-label="Foto Roman (doplniť)">
+      <svg class="silhouette" viewBox="0 0 338 290" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#55565c"/>
+            <stop offset="1" stop-color="#3a3b40"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sil)" d="M169 44c-27 0-45 20-45 47 0 17 5 32 13 42 4 5 6 10 5 16l-2 12c-14 8-36 13-55 21-27 11-45 36-50 78l-2 30h272l-2-30c-5-42-23-67-50-78-19-8-41-13-55-21l-2-12c-1-6 1-11 5-16 8-10 13-25 13-42 0-27-18-47-45-47z"/>
+      </svg>
+      <span class="tag">Foto Roman (doplniť)</span>
+    </div>
+
+    <h1>Roman Ondruška</h1>
+    <p class="role">Konateľ · <b>SPEKTRUM BAU s. r. o.</b></p>
+
+    <a class="save" href="roman.vcf" download="Roman-Ondruska.vcf">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#242528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+      Uložiť kontakt
+    </a>
+
+    <nav class="rows" aria-label="Kontakt">
+      <a class="row" href="tel:+421948781494">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="txt"><span class="lbl">Zavolať</span><span class="val">+421 948 781 494</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="row" href="https://wa.me/421948781494">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.6.5l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.2-.3.3-.1.6.2.4.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.4 0 .2 0 1-.4 1.6-.4.6-1.5 1.1-2.1 1.1-.6.1-1.2.2-3.8-.9-3-1.3-4.9-4.4-5-4.6-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4z" stroke-width="1.3"/></svg></span>
+        <span class="txt"><span class="lbl">WhatsApp</span><span class="val">Napísať správu</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="row" href="mailto:info@spektrumbau.sk">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>
+        <span class="txt"><span class="lbl">E-mail</span><span class="val">info@spektrumbau.sk</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="row" href="https://spektrumbau.sk/">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="txt"><span class="lbl">Web</span><span class="val">spektrumbau.sk</span></span>
+        <span class="chev">›</span>
+      </a>
+    </nav>
+
+    <div class="qrblock">
+      <img src="qr-roman.png" alt="QR kód na https://spektrumbau.sk/roman">
+      <p class="cap"><strong>spektrumbau.sk/roman</strong>Naskenujte a uložte si kontakt.</p>
+    </div>
+  </main>
+</body>
+</html>

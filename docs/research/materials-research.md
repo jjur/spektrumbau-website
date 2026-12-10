@@ -1,8 +1,8 @@
 # Materials research: archive summary
 
-*Archived 10 Dec 2026. Condensed from [materials-research.md (v2)](../../../materials-research.md) and [materials-brief.md](../../../materials-brief.md). The full source has every number with its URL and source tag: **[TL]** datasheet or declaration of performance opened and read, **[KAT]** manufacturer catalogue, **[Web]** web page, shop or trade article (treat as a candidate fact until checked against a datasheet), **[Výp.]** calculated by us, **n/z** = not found ("nezistené"). The earlier [materials-research-v1.md](../../../materials-research-v1.md) is kept as an annex inside v2 (part K).*
+*Archived 10 Dec 2026. Condensed from [materials-research.md (v2)](../../research-exports/materials-research.md) and [materials-brief.md](../../research-exports/materials-brief.md). The full source has every number with its URL and source tag: **[TL]** datasheet or declaration of performance opened and read, **[KAT]** manufacturer catalogue, **[Web]** web page, shop or trade article (treat as a candidate fact until checked against a datasheet), **[Výp.]** calculated by us, **n/z** = not found ("nezistené"). The earlier [materials-research-v1.md](../../research-exports/materials-research-v1.md) is kept as an annex inside v2 (part K).*
 
-> **Count note:** "19" is the number of **macro-photo categories** ([macro-photos.md](./macro-photos.md)). The materials research covers **about 26 topics** spread over 8 trades (parts A–H below).
+> **Count note:** "19" is the number of **macro-photo categories** ([macro-photos.md](macro-photos.md)). The materials research covers **about 26 topics** spread over 8 trades (parts A–H below).
 
 > **Use of claims:** supplier and manufacturer claims may be used on the site as stated, **credited to the maker** (e.g. "podľa výrobcu"). Figures that come only from advice or comparison sites, such as pool-shell lifespans ("50+ rokov", "25–50 rokov") and advice-site prices, are **dropped** from website copy. Use declared warranties and datasheet values instead.
 
