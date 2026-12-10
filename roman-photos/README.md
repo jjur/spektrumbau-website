@@ -9,3 +9,5 @@ Job photos sent by Roman Ondruška (SPEKTRUM BAU). Phone shots, low quality, oft
 - `hyzova-screenshots/`: Amélia Hyžová's ChatGPT layout screenshots from 30 Nov 2026, 21 mobile and 8 desktop.
 
 Videos are not included. These are client-owned photos, so publish them only on SPEKTRUM BAU's own channels.
+
+- `zeleny-dvor-2026-12-10/`: 11 photos of the finished Zelený dvor apartment building (Obchodná ulica, Bratislava), sent by Amélia Hyžová on WhatsApp on 10 Dec 2026. Interiors and two exterior shots.
